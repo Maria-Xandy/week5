@@ -1,0 +1,17 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Information System</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <h1>Student Information System</h1>
+    <nav>
+        <a href="{% url 'students:list' %}">Home</a> |
+        <a href="{% url 'students:add' %}">Add Student</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

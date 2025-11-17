@@ -1,0 +1,19 @@
+{% extends "students/base.html" %} 
+{% block content %} 
+<h2>All Students</h2> 
+<table> 
+<tr><th>Name</th><th>Age</th><th>Course</th><th>Year</th><th>Actions</th></tr> 
+{% for s in students %} 
+<tr> 
+<td>{{ s.name }}</td> 
+<td>{{ s.age }}</td> 
+<td>{{ s.get_course_display }}</td> 
+<td>{{ s.get_year_level_display }}</td> 
+<td> 
+<a href="{% url 'students:edit' s.pk %}">Edit</a> | 
+<a href="{% url 'students:delete' s.pk %}">Delete</a> 
+</td> 
+</tr> 
+{% endfor %} 
+</table> 
+{% endblock %}
